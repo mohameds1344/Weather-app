@@ -39,14 +39,14 @@ class customBottomWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5, left: 12, right: 12),
+      padding: const EdgeInsets.only(bottom: 5, left: 15, right: 15),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(25),
         
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 20,sigmaY: 20),
           child: Container(
-            height: 65,
+            height: 60,
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.14),
               borderRadius: BorderRadius.circular(25),

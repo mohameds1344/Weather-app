@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app/cubits/get%20weather%20cubit/get_weather_cubit.dart';
-import 'package:weather_app/main.dart';
+import 'package:weather_app/cubits/get%20weather%20cubit/weather_cubit.dart';
 import 'package:weather_app/widgets/theme_manager.dart';
 
 class SearchView extends StatelessWidget {
@@ -10,7 +9,7 @@ class SearchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    var condition = BlocProvider.of<GetWeatherCubit>(
+    var condition = BlocProvider.of<WeatherCubit>(
       context,
     ).weatherModel?.weatherCondition;
 
@@ -53,7 +52,7 @@ class SearchView extends StatelessWidget {
               ),
               child: TextField(
                 onSubmitted: (value) async {
-                  var getWeatherCubit = BlocProvider.of<GetWeatherCubit>(
+                  var getWeatherCubit = BlocProvider.of<WeatherCubit>(
                     context,
                   );
                   getWeatherCubit.getWeather(cityName: value);
